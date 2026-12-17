@@ -43,7 +43,6 @@ jobs:
           path: seekers-linux.zip
           # The desired behavior if no files are found using the provided path.
           if-no-files-found: error # optional, default is warn
-          # The level of compression for Zlib to be applied to the artifact archive. The value can range from 0 to 9: - 0: No compression - 1: Best speed - 6: Default compression (same as GNU Gzip) - 9: Best compression Higher levels will result in better compression, but will take longer to complete. For large files that are not easily compressed, a value of 0 is recommended for significantly faster uploads.
           overwrite: true # optional, default is false
           # If true, hidden files will be included in the artifact. If false, hidden files will be excluded from the artifact.
           include-hidden-files: false # optional, default is false
@@ -61,17 +60,19 @@ jobs:
           python-version: "3.11"
 
       - name: Set up Project
+        shell: pwsh
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           curl -Lo seekers-api.zip https://github.com/seekers-dev/seekers-api/releases/download/prerelease/seekers-api.zip
-          unzip seekers-api.zip
+          Expand-Archive -Path "seekers-api.zip"
 
       - name: Build Binaries
+        shell: pwsh
         run: |
           pip install cx_Freeze
           python setup.py build
-          powershell Compress-Archive -Path "build\*" -DestinationPath "seekers-win32.zip"
+          Compress-Archive -Path "build\*" -DestinationPath "seekers-win32.zip"
 
       - name: Deploy Artifact
         uses: actions/upload-artifact@v4.6.2
@@ -82,7 +83,6 @@ jobs:
           path: seekers-win32.zip
           # The desired behavior if no files are found using the provided path.
           if-no-files-found: error # optional, default is warn
-          # The level of compression for Zlib to be applied to the artifact archive. The value can range from 0 to 9: - 0: No compression - 1: Best speed - 6: Default compression (same as GNU Gzip) - 9: Best compression Higher levels will result in better compression, but will take longer to complete. For large files that are not easily compressed, a value of 0 is recommended for significantly faster uploads.
           overwrite: true # optional, default is false
           # If true, hidden files will be included in the artifact. If false, hidden files will be excluded from the artifact.
           include-hidden-files: false # optional, default is false
