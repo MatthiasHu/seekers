@@ -14,10 +14,10 @@ jobs:
     runs-on: "ubuntu-latest"
 
     steps:
-      - uses: actions/checkout@v5.0.0
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6.0.0
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -35,7 +35,7 @@ jobs:
           zip -r seekers-linux.zip ./build
 
       - name: Deploy Artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           # Artifact name
           name: build-linux # optional, default is artifact
@@ -52,10 +52,10 @@ jobs:
     runs-on: "windows-latest"
 
     steps:
-      - uses: actions/checkout@v5.0.0
+      - uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6.0.0
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -75,7 +75,7 @@ jobs:
           Compress-Archive -Path "build\*" -DestinationPath "seekers-win32.zip"
 
       - name: Deploy Artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           # Artifact name
           name: build-windows # optional, default is artifact
@@ -93,7 +93,7 @@ jobs:
     needs: [ "build-linux", "build-windows" ]
     steps:
       - name: Download Artifact
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           # Name of the artifact to download.
           # If unspecified, all artifacts for the run are downloaded.
@@ -101,7 +101,7 @@ jobs:
           name: build-linux
       
       - name: Download Artifact
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           # Name of the artifact to download.
           # If unspecified, all artifacts for the run are downloaded.
